@@ -1,0 +1,270 @@
+/* Vue Router Transitions */
+
+/* Fade transition for route changes */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity var(--transition-normal);
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* Slide transition for route changes */
+.slide-enter-active,
+.slide-leave-active {
+  transition: all var(--transition-normal);
+}
+
+.slide-enter-from {
+  transform: translateX(20px);
+  opacity: 0;
+}
+
+.slide-leave-to {
+  transform: translateX(-20px);
+  opacity: 0;
+}
+
+/* Page transition for auth pages */
+.page-enter-active,
+.page-leave-active {
+  transition: all var(--transition-slow);
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+/* Loading transition */
+.loading-enter-active,
+.loading-leave-active {
+  transition: opacity var(--transition-fast);
+}
+
+.loading-enter-from,
+.loading-leave-to {
+  opacity: 0;
+}
+
+/* Modal transitions */
+.modal-enter-active,
+.modal-leave-active {
+  transition: all var(--transition-normal);
+}
+
+.modal-enter-from,
+.modal-leave-to {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+/* Backdrop transitions */
+.backdrop-enter-active,
+.backdrop-leave-active {
+  transition: opacity var(--transition-normal);
+}
+
+.backdrop-enter-from,
+.backdrop-leave-to {
+  opacity: 0;
+}
+
+/* Form field transitions */
+.field-enter-active,
+.field-leave-active {
+  transition: all var(--transition-fast);
+}
+
+.field-enter-from,
+.field-leave-to {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+/* Error message transitions */
+.error-enter-active,
+.error-leave-active {
+  transition: all var(--transition-fast);
+}
+
+.error-enter-from,
+.error-leave-to {
+  opacity: 0;
+  transform: translateY(-5px);
+}
+
+/* Success message transitions */
+.success-enter-active,
+.success-leave-active {
+  transition: all var(--transition-normal);
+}
+
+.success-enter-from {
+  opacity: 0;
+  transform: translateY(10px) scale(0.95);
+}
+
+.success-leave-to {
+  opacity: 0;
+  transform: translateY(-10px) scale(1.05);
+}
+
+/* Button state transitions */
+.button-loading-enter-active,
+.button-loading-leave-active {
+  transition: all var(--transition-fast);
+}
+
+.button-loading-enter-from,
+.button-loading-leave-to {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+/* Responsive transitions - reduce motion on mobile */
+@media (max-width: 767px) {
+  .slide-enter-active,
+  .slide-leave-active,
+  .page-enter-active,
+  .page-leave-active {
+    transition-duration: 200ms;
+  }
+  
+  .slide-enter-from,
+  .slide-leave-to {
+    transform: translateX(10px);
+  }
+  
+  .page-enter-from,
+  .page-leave-to {
+    transform: translateY(10px);
+  }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .fade-enter-active,
+  .fade-leave-active,
+  .slide-enter-active,
+  .slide-leave-active,
+  .page-enter-active,
+  .page-leave-active,
+  .loading-enter-active,
+  .loading-leave-active,
+  .modal-enter-active,
+  .modal-leave-active,
+  .backdrop-enter-active,
+  .backdrop-leave-active,
+  .field-enter-active,
+  .field-leave-active,
+  .error-enter-active,
+  .error-leave-active,
+  .success-enter-active,
+  .success-leave-active,
+  .button-loading-enter-active,
+  .button-loading-leave-active {
+    transition: none !important;
+  }
+  
+  .slide-enter-from,
+  .slide-leave-to,
+  .page-enter-from,
+  .page-leave-to,
+  .modal-enter-from,
+  .modal-leave-to,
+  .field-enter-from,
+  .field-leave-to,
+  .error-enter-from,
+  .error-leave-to,
+  .success-enter-from,
+  .success-leave-to,
+  .button-loading-enter-from,
+  .button-loading-leave-to {
+    transform: none !important;
+  }
+}
+
+/* Focus transitions */
+.focus-ring {
+  transition: box-shadow var(--transition-fast);
+}
+
+.focus-ring:focus-visible {
+  box-shadow: 0 0 0 2px var(--linkedin-blue);
+}
+
+/* Hover transitions for interactive elements */
+.hover-lift {
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.hover-lift:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Stagger animations for lists */
+.stagger-item {
+  animation: staggerIn 0.4s ease-out forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.stagger-item:nth-child(1) { animation-delay: 0ms; }
+.stagger-item:nth-child(2) { animation-delay: 100ms; }
+.stagger-item:nth-child(3) { animation-delay: 200ms; }
+.stagger-item:nth-child(4) { animation-delay: 300ms; }
+.stagger-item:nth-child(5) { animation-delay: 400ms; }
+
+@keyframes staggerIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Loading spinner transitions */
+.spinner-fade-enter-active,
+.spinner-fade-leave-active {
+  transition: opacity var(--transition-fast);
+}
+
+.spinner-fade-enter-from,
+.spinner-fade-leave-to {
+  opacity: 0;
+}
+
+/* Route-specific transitions */
+.route-login .page-enter-from {
+  transform: translateX(-20px);
+  opacity: 0;
+}
+
+.route-signup .page-enter-from {
+  transform: translateX(20px);
+  opacity: 0;
+}
+
+.route-dashboard .page-enter-from {
+  transform: translateY(30px);
+  opacity: 0;
+}
+
+/* Smooth scrolling for navigation */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

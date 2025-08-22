@@ -1,0 +1,65 @@
+/* Custom Logo Styles */
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.custom-logo {
+  height: 40px;
+  width: auto;
+  max-width: 200px;
+  object-fit: contain;
+  transition: var(--transition-fast);
+}
+
+.custom-logo:hover {
+  opacity: 0.8;
+}
+
+/* Responsive logo sizing */
+@media (max-width: 767px) {
+  .custom-logo {
+    height: 32px;
+    max-width: 150px;
+  }
+}
+
+@media (max-width: 480px) {
+  .custom-logo {
+    height: 28px;
+    max-width: 120px;
+  }
+}
+
+/* Large screens */
+@media (min-width: 1200px) {
+  .custom-logo {
+    height: 48px;
+    max-width: 250px;
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .custom-logo {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Dark mode support (if needed in future) */
+@media (prefers-color-scheme: dark) {
+  .custom-logo {
+    filter: brightness(0.9);
+  }
+}
+
+/* Print styles */
+@media print {
+  .custom-logo {
+    height: 30px;
+    filter: grayscale(100%);
+  }
+}
